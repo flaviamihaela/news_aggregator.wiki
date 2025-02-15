@@ -41,6 +41,7 @@ A library for creating and verifying JSON Web Tokens (JWT), typically used for a
 A middleware that parses cookies attached to the client request and populates req.cookies with an object keyed by cookie names. Useful for handling sessions and other cookie-based data.
 
 11. axios
+
 A promise-based HTTP client for both the browser and Node.js. It makes it easier to send HTTP requests, handle responses, and manage errors in an asynchronous, promise-based manner. It also includes convenient features like request/response interceptors and automatic JSON data transformation.
 
 # Client side
