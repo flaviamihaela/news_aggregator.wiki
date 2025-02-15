@@ -8,7 +8,7 @@ Node.js framework for building web applications and APIs. It provides routing, m
 
 Loads environment variables from a .env file into process.env. This helps keep secret keys, database credentials, or any other configuration variables out code.
 
-3.Mongoose
+3. Mongoose
 
 Object Data Modeling (ODM) library for MongoDB. It provides a schema-based solution to model your application data and includes tools for data validation, querying, and more.
 
