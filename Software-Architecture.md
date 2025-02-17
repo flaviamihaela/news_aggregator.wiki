@@ -26,9 +26,13 @@ topic=test_topic
 ## Mongo Sink Connector
 
 Connector reads data from Apache Kafka and writes data to MongoDB. The MongoDB Connector has configuration properties that affect performance. They are as follows:
-- max.batch.size: the maximum number of sink records to batch together for processing. A higher number will result in more documents being sent as part of a single bulk command. Default value is 0.
+- max.batch.size: the maximum number of sink records to batch together for processing. A higher number will result in more documents being sent as part of a single bulk command. Default value is 0, which means the connector performs a single bulk write for the entire batch.
 - rate.limiting.every.n: number of processed batches that trigger the rate limit. A value of 0 means no rate limiting. Default value is 0. In practice, this setting is rarely used.
 - rate.limiting.timeout: how long (in milliseconds) to wait before continuing to process data once the rate limit is reached. Default value is 0. This setting is rarely used.
-- tasks.max: the maximum number of tasks. Default value is 1.
+- tasks.max: the maximum number of tasks. Default value is 1. The specified number of tasks will only be created if the source topic has the same number of partitions.
+
+If you don't need to guarantee the order of data changes, you can set the bulk.write.ordered setting to false so that the connector performs unordered bulk writes. The sink connector performs unordered bulk writes in parallel, which can improve performance.
+
+In addition, when you enable unordered bulk writes and set the errors.tolerance setting to all, even if any write operation in your bulk write fails, the connector continues to perform the remaining write operations in the batch that do not return errors.
 
 # Client side architecture
