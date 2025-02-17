@@ -1,6 +1,6 @@
 # Server side Architecture
 
-Kafka RSS Source Connector
+## Kafka RSS Source Connector
 
 Connector supports polling multiple URLs and sending output to a single topic.
 Tasks will be split evenly, e.g. for 5 URLs and 3 tasks.max there will be 3 tasks created with 2, 2 and 1 URLs each. If tasks.max is higher than provided number of URLs, only the necessary number of tasks will be created with 1 URL each.
@@ -11,7 +11,7 @@ Tasks will be split evenly, e.g. for 5 URLs and 3 tasks.max there will be 3 task
 
 It supports podcasts too.
 
-Sample config: 
+### Sample config: 
 
 name=RssSourceConnectorDemo
 
@@ -22,5 +22,13 @@ connector.class=org.kaliy.kafka.connect.rss.RssSourceConnector
 rss.urls=http://localhost:8888/feed.atom http://localhost:8888/feed.rss
 
 topic=test_topic
+
+## Mongo Sink Connector
+
+Connector reads data from Apache Kafka and writes data to MongoDB. The MongoDB Connector has configuration properties that affect performance. They are as follows:
+- max.batch.size: the maximum number of sink records to batch together for processing. A higher number will result in more documents being sent as part of a single bulk command. Default value is 0.
+- rate.limiting.every.n: number of processed batches that trigger the rate limit. A value of 0 means no rate limiting. Default value is 0. In practice, this setting is rarely used.
+- rate.limiting.timeout: how long (in milliseconds) to wait before continuing to process data once the rate limit is reached. Default value is 0. This setting is rarely used.
+- tasks.max: the maximum number of tasks. Default value is 1.
 
 # Client side architecture
