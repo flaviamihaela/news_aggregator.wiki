@@ -12,10 +12,15 @@ Tasks will be split evenly, e.g. for 5 URLs and 3 tasks.max there will be 3 task
 It supports podcasts too.
 
 Sample config: 
+
 name=RssSourceConnectorDemo
+
 tasks.max=2
+
 connector.class=org.kaliy.kafka.connect.rss.RssSourceConnector
+
 rss.urls=http://localhost:8888/feed.atom http://localhost:8888/feed.rss
+
 topic=test_topic
 
 # Client side architecture
