@@ -35,4 +35,6 @@ If you don't need to guarantee the order of data changes, you can set the bulk.w
 
 In addition, when you enable unordered bulk writes and set the errors.tolerance setting to all, even if any write operation in your bulk write fails, the connector continues to perform the remaining write operations in the batch that do not return errors.
 
+# Kafka Connect by Conflurnt - Single Message Transform 
+
 # Client side architecture
