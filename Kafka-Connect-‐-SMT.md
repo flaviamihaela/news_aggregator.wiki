@@ -1,1 +1,0 @@
-# Build an SMT for the Confluent Kafka Connect tool
