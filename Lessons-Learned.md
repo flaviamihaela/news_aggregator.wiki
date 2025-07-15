@@ -1,0 +1,1 @@
+- dotenv.config needs to be called ahead of other imports otherwise config variables might not load properly 
